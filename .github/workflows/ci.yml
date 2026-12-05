@@ -20,16 +20,16 @@ jobs:
       - name: Checkout respository
         uses: actions/checkout@v7
 
-      - name: Install cargo-minimal-versions
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-hack,cargo-minimal-versions
-
       - name: Install MSRV toolchain
-        run: rustup toolchain install 1.65
+        run: rustup toolchain install 1.71
+
+      - name: Pin to minimal versions
+        env:
+            RUSTC_BOOTSTRAP: 1
+        run: cargo +1.71 -Z minimal-versions update
 
       - name: Run Cargo test on MSRV
-        run: cargo +1.65 minimal-versions test --features details
+        run: cargo +1.71 test --features details
 
   clippy:
     runs-on: ubuntu-latest

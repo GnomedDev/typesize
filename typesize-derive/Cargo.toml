@@ -2,7 +2,7 @@
 name = "typesize-derive"
 description = "Internal proc-macro crate for typesize"
 repository = "https://github.com/GnomedDev/typesize"
-rust-version = "1.65"
+rust-version = "1.71"
 version = "0.1.11"
 edition = "2021"
 license = "MIT"
@@ -10,7 +10,7 @@ license = "MIT"
 [dependencies]
 proc-macro2 = "1.0.69"
 quote = "1.0.33"
-syn = "2.0.39"
+syn = "3.0.10"
 
 [features]
 details = []
