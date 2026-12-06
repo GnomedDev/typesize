@@ -1,4 +1,4 @@
-use arrayvec::{ArrayString, ArrayVec};
+use arrayvec_0_7::{ArrayString, ArrayVec};
 
 use crate::TypeSize;
 

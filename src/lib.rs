@@ -71,7 +71,11 @@ mod cell;
 mod enums;
 mod hash;
 mod libs;
-#[cfg(any(feature = "std", feature = "mini_moka", feature = "hashbrown"))]
+#[cfg(any(
+    feature = "std",
+    feature = "mini_moka_0_10",
+    feature = "hashbrown_0_15"
+))]
 mod map;
 mod primitives;
 pub mod ptr;

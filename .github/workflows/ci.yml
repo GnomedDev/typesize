@@ -33,6 +33,11 @@ jobs:
 
   clippy:
     runs-on: ubuntu-latest
+    env:
+        WASM_LIBS: web-time_1
+        STD_LIBS: mini_moka_0_10,parking_lot_0_13
+        NO_STD_LIBS: jiff_1,url_2,smol_str_0_3
+        NO_STD_ATOMICS_LIBS: arrayvec_0_7,serde_json_1,hashbrown_0_15,chrono_0_4,nonmax_0_5,time_0_3,bitvec_1
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -55,10 +60,10 @@ jobs:
         run: cargo clippy --target x86_64-unknown-none --no-default-features --features details -- --deny warnings
 
       - name: Run Cargo clippy with no std, no details, no-std-compatible libs
-        run: cargo clippy --target x86_64-unknown-none --no-default-features --features arrayvec,hashbrown,hashbrown_15,secrecy,chrono,nonmax,time,url,bitvec,smol_str,jiff,jiff_1 -- --deny warnings
+        run: cargo clippy --target x86_64-unknown-none --no-default-features --features $NO_STD_ATOMICS_LIBS,$NO_STD_LIBS -- --deny warnings
 
       - name: Run Cargo clippy with no std, details, no-std-compatible libs
-        run: cargo clippy --target x86_64-unknown-none --no-default-features --features details,arrayvec,hashbrown,hashbrown_15,secrecy,chrono,nonmax,time,url,bitvec,smol_str,jiff,jiff_1 -- --deny warnings
+        run: cargo clippy --target x86_64-unknown-none --no-default-features --features details,$NO_STD_ATOMICS_LIBS,$NO_STD_LIBS -- --deny warnings
 
       # no-std/atomics
 
@@ -69,10 +74,10 @@ jobs:
         run: cargo clippy --target thumbv6m-none-eabi --no-default-features --features details -- --deny warnings
 
       - name: Run Cargo clippy with no std/atomics, no details, no-std/atomics-compatible libs
-        run: cargo clippy --target thumbv6m-none-eabi --no-default-features --features arrayvec,hashbrown,hashbrown_15,secrecy,chrono,nonmax,time,bitvec -- --deny warnings
+        run: cargo clippy --target thumbv6m-none-eabi --no-default-features --features $NO_STD_ATOMICS_LIBS -- --deny warnings
 
       - name: Run Cargo clippy with no std/atomics, details, no-std/atomics-compatible libs
-        run: cargo clippy --target thumbv6m-none-eabi --no-default-features --features details,arrayvec,hashbrown,hashbrown_15,secrecy,chrono,nonmax,time,bitvec -- --deny warnings
+        run: cargo clippy --target thumbv6m-none-eabi --no-default-features --features details,$NO_STD_ATOMICS_LIBS -- --deny warnings
 
       # std
 
@@ -83,13 +88,13 @@ jobs:
         run: cargo clippy --features details -- --deny warnings
 
       - name: Run Cargo clippy with no details, all libs
-        run: cargo clippy --features dashmap,arrayvec,simd_json,halfbrown,parking_lot,parking_lot_13,serde_json,mini_moka,hashbrown,hashbrown_15,secrecy,chrono,nonmax,time,url,extract_map_01,bitvec,web-time,smol_str,jiff,jiff_1 -- --deny warnings
+        run: cargo clippy --features $STD_LIBS,$NO_STD_LIBS,$NO_STD_ATOMICS_LIBS -- --deny warnings
 
       - name: Run Cargo clippy with details, all libs
-        run: cargo clippy --all-features -- --deny warnings
+        run: cargo clippy --features details,$STD_LIBS,$NO_STD_LIBS,$NO_STD_ATOMICS_LIBS -- --deny warnings
 
       - name: Run Cargo clippy with no details, `wasm32-unknown-unknown`-specific libs
-        run: cargo clippy --target wasm32-unknown-unknown --features web-time -- --deny warnings
+        run: cargo clippy --target wasm32-unknown-unknown --features $WASM_LIBS -- --deny warnings
 
       - name: Run Cargo clippy with details, `wasm32-unknown-unknown`-specific libs
-        run: cargo clippy --target wasm32-unknown-unknown --features details,web-time -- --deny warnings
+        run: cargo clippy --target wasm32-unknown-unknown --features details,$WASM_LIBS -- --deny warnings

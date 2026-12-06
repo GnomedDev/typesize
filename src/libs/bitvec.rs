@@ -1,4 +1,6 @@
-use bitvec::{array::BitArray, order::BitOrder, store::BitStore, vec::BitVec, view::BitViewSized};
+use bitvec_1::{
+    array::BitArray, order::BitOrder, store::BitStore, vec::BitVec, view::BitViewSized,
+};
 
 use crate::TypeSize;
 
@@ -15,7 +17,7 @@ impl<A: BitViewSized + TypeSize, O: BitOrder> TypeSize for BitArray<A, O> {
 
 impl<T: BitStore, O: BitOrder> TypeSize for BitVec<T, O> {
     fn extra_size(&self) -> usize {
-        div_ceil(self.capacity(), bitvec::mem::bits_of::<T>())
+        div_ceil(self.capacity(), bitvec_1::mem::bits_of::<T>())
     }
 
     #[cfg(feature = "details")]

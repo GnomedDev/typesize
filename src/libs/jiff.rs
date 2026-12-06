@@ -4,58 +4,40 @@
 //! types used for formatting/rounding/etc.
 use crate::TypeSize;
 
-macro_rules! implement_for {
-    ($krate:ident) => {
-        // SignedDuration is a struct containing two ints
-        impl TypeSize for $krate::SignedDuration {}
+// SignedDuration is a struct containing two ints
+impl TypeSize for jiff_1::SignedDuration {}
 
-        // Timestamp is a struct containing a SignedDuration
-        impl TypeSize for $krate::Timestamp {}
+// Timestamp is a struct containing a SignedDuration
+impl TypeSize for jiff_1::Timestamp {}
 
-        // Date is a struct containing three ints
-        impl TypeSize for $krate::civil::Date {}
+// Date is a struct containing three ints
+impl TypeSize for jiff_1::civil::Date {}
 
-        // Time is a struct containing four ints
-        impl TypeSize for $krate::civil::Time {}
+// Time is a struct containing four ints
+impl TypeSize for jiff_1::civil::Time {}
 
-        // DateTime is a struct containing a Date and Time
-        impl TypeSize for $krate::civil::DateTime {}
+// DateTime is a struct containing a Date and Time
+impl TypeSize for jiff_1::civil::DateTime {}
 
-        // Here's a trickier bit. A Span is a struct containing several ints, a Sign, and a UnitSet.
-        // The Sign is an enum with an i8 repr. The UnitSet is a wrapper around a u16 bitfield.
-        // But none of those should require extra_size.
-        impl TypeSize for $krate::Span {}
+// Here's a trickier bit. A Span is a struct containing several ints, a Sign, and a UnitSet.
+// The Sign is an enum with an i8 repr. The UnitSet is a wrapper around a u16 bitfield.
+// But none of those should require extra_size.
+impl TypeSize for jiff_1::Span {}
 
-        // Offset is a struct containing an int
-        impl TypeSize for $krate::tz::Offset {}
+// Offset is a struct containing an int
+impl TypeSize for jiff_1::tz::Offset {}
 
-        // TimeZone internally contains a pointer which may or may not point to owned data.
-        // https://github.com/BurntSushi/jiff/blob/1.0.0/crates/jiff/src/tz/timezone.rs#L2352-L2374
-        // But it supports a memory_usage method which returns what get_extra_size should return.
-        impl TypeSize for $krate::tz::TimeZone {
-            fn extra_size(&self) -> usize {
-                self.memory_usage()
-            }
-        }
-    };
-}
-
-// Zoned/ZonedDateTime contains a Timestamp, DateTime, Offset, and TimeZone. Therefore, it also
-// provides a memory_usage method.
-#[cfg(feature = "jiff")]
-impl TypeSize for jiff_0::Zoned {
+// TimeZone internally contains a pointer which may or may not point to owned data.
+// https://github.com/BurntSushi/jiff/blob/1.0.0/crates/jiff/src/tz/timezone.rs#L2352-L2374
+// But it supports a memory_usage method which returns what get_extra_size should return.
+impl TypeSize for jiff_1::tz::TimeZone {
     fn extra_size(&self) -> usize {
         self.memory_usage()
     }
 }
-#[cfg(feature = "jiff_1")]
+
 impl TypeSize for jiff_1::ZonedDateTime {
     fn extra_size(&self) -> usize {
         self.memory_usage()
     }
 }
-
-#[cfg(feature = "jiff")]
-implement_for!(jiff_0);
-#[cfg(feature = "jiff_1")]
-implement_for!(jiff_1);

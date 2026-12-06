@@ -1,4 +1,4 @@
-use smol_str::{SmolStr};
+use smol_str_0_3::SmolStr;
 
 use crate::TypeSize;
 

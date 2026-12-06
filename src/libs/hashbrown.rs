@@ -1,5 +1,5 @@
 use core::hash::{BuildHasher, Hash};
-use hashbrown_15::{HashMap, HashSet, HashTable};
+use hashbrown_0_15::{HashMap, HashSet, HashTable};
 
 use crate::TypeSize;
 

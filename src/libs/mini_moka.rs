@@ -5,7 +5,7 @@ use core::hash::{BuildHasher, Hash};
 use crate::{map::generic_map_extra_size, TypeSize};
 
 impl<K: TypeSize + Hash + Eq + PartialEq, V: TypeSize, S: BuildHasher + Clone> TypeSize
-    for mini_moka::unsync::Cache<K, V, S>
+    for mini_moka_0_10::unsync::Cache<K, V, S>
 {
     fn extra_size(&self) -> usize {
         generic_map_extra_size::<K, V>(
@@ -21,18 +21,16 @@ impl<K: TypeSize + Hash + Eq + PartialEq, V: TypeSize, S: BuildHasher + Clone> T
     }
 }
 
-#[cfg(feature = "dashmap")]
 impl<K: Eq + Hash, V, S: BuildHasher + Clone> crate::map::EntryRef<K, V>
-    for mini_moka::sync::EntryRef<'_, K, V, S>
+    for mini_moka_0_10::sync::EntryRef<'_, K, V, S>
 {
     fn get_ref(&self) -> (&K, &V) {
         self.pair()
     }
 }
 
-#[cfg(feature = "dashmap")]
 impl<K: TypeSize + Hash + Eq + PartialEq, V: TypeSize, S: BuildHasher + Clone> TypeSize
-    for mini_moka::sync::Cache<K, V, S>
+    for mini_moka_0_10::sync::Cache<K, V, S>
 {
     fn extra_size(&self) -> usize {
         generic_map_extra_size::<K, V>(

@@ -1,38 +1,26 @@
-#[cfg(feature = "arrayvec")]
+#[cfg(feature = "arrayvec_0_7")]
 mod arrayvec;
-#[cfg(feature = "bitvec")]
+#[cfg(feature = "bitvec_1")]
 mod bitvec;
-#[cfg(feature = "chrono")]
+#[cfg(feature = "chrono_0_4")]
 mod chrono;
-#[cfg(feature = "dashmap")]
-mod dashmap;
-#[cfg(feature = "extract_map_01")]
-mod extract_map;
-#[cfg(feature = "halfbrown")]
-mod halfbrown;
-#[cfg(feature = "hashbrown")]
-mod hashbrown_14;
-#[cfg(feature = "hashbrown_15")]
-mod hashbrown_15;
-#[cfg(any(feature = "jiff", feature = "jiff_1"))]
+#[cfg(feature = "hashbrown_0_15")]
+mod hashbrown;
+#[cfg(feature = "jiff_1")]
 mod jiff;
-#[cfg(feature = "mini_moka")]
+#[cfg(feature = "mini_moka_0_10")]
 mod mini_moka;
-#[cfg(feature = "nonmax")]
+#[cfg(feature = "nonmax_0_5")]
 mod nonmax;
-#[cfg(any(feature = "parking_lot", feature = "parking_lot_13"))]
+#[cfg(feature = "parking_lot_0_13")]
 mod parking_lot;
-#[cfg(feature = "secrecy")]
-mod secrecy;
-#[cfg(feature = "serde_json")]
+#[cfg(feature = "serde_json_1")]
 mod serde_json;
-#[cfg(feature = "simd_json")]
-mod simd_json;
-#[cfg(feature = "smol_str")]
+#[cfg(feature = "smol_str_0_3")]
 mod smolstr;
-#[cfg(feature = "time")]
+#[cfg(feature = "time_0_3")]
 mod time;
-#[cfg(feature = "url")]
+#[cfg(feature = "url_2")]
 mod url;
-#[cfg(feature = "web-time")]
+#[cfg(feature = "web-time_1")]
 mod web_time;

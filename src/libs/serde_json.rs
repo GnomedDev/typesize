@@ -1,10 +1,11 @@
+use alloc::boxed::Box;
 use alloc::string::String;
 
 use crate::{sizeof_impl, TypeSize};
 
-sizeof_impl!(serde_json::Number);
+sizeof_impl!(serde_json_1::Number);
 
-impl TypeSize for serde_json::Map<String, serde_json::Value> {
+impl TypeSize for serde_json_1::Map<String, serde_json_1::Value> {
     fn extra_size(&self) -> usize {
         // TODO: Find a way to get at the internals of serde_json's map.
         crate::map::generic_map_extra_size(self.iter(), self.len(), self.len())
@@ -16,7 +17,7 @@ impl TypeSize for serde_json::Map<String, serde_json::Value> {
     }
 }
 
-impl TypeSize for serde_json::Value {
+impl TypeSize for serde_json_1::Value {
     fn extra_size(&self) -> usize {
         match self {
             Self::Null => 0,
@@ -29,7 +30,7 @@ impl TypeSize for serde_json::Value {
     }
 }
 
-impl TypeSize for Box<serde_json::value::RawValue> {
+impl TypeSize for Box<serde_json_1::value::RawValue> {
     fn extra_size(&self) -> usize {
         core::mem::size_of::<u8>() * self.get().len()
     }

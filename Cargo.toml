@@ -13,33 +13,28 @@ license = "MIT"
 members = ["typesize-derive"]
 
 [dependencies]
-parking_lot_12 = { version = "0.12.1", default-features = false, optional = true, package = "parking_lot" }
-parking_lot_13 = { version = "0.13.0", default-features = false, optional = true, package = "parking_lot" }
-hashbrown_14 = { version = "0.14.2", default-features = false, optional = true, package = "hashbrown" }
-hashbrown_15 = { version = "0.15.2", default-features = false, optional = true, package = "hashbrown" }
-mini-moka = { version = "0.10.2", default-features = false, optional = true }
-halfbrown = { version = "0.2.4", default-features = false, optional = true }
-simd-json = { version = "0.13", default-features = false, optional = true }
-arrayvec = { version = "0.7.4", default-features = false, optional = true }
-chrono = { version = "0.4.31", default-features = false, optional = true }
-dashmap = { version = "5.5.3", features = ["raw-api"], optional = true }
-time = { version = "0.3.30", default-features = false, optional = true }
-url = { version = "2.4", default-features = false, optional = true }
-extract_map = { version = "0.1.0", optional = true }
-secrecy = { version = "0.8.0", optional = true }
-serde_json = { version = "1", default-features = false, features = [
+typesize-derive = { version = "=0.1.11", path = "typesize-derive" }
+
+arrayvec_0_7 = { version = "0.7.4", default-features = false, optional = true, package = "arrayvec" }
+parking_lot_0_13 = { version = "0.13.0", default-features = false, optional = true, package = "parking_lot" }
+serde_json_1 = { version = "1", default-features = false, package = "serde_json", features = [
   "alloc",
   "raw_value",
 ], optional = true }
-nonmax = { version = "0.5.5", default-features = false, optional = true }
-bitvec = { version = "1.0.1", default-features = false, features = [
+mini-moka_0_10 = { version = "0.10.2", default-features = false, optional = true, package = "mini-moka", features = [
+  "sync"
+] }
+hashbrown_0_15 = { version = "0.15.2", default-features = false, optional = true, package = "hashbrown" }
+chrono_0_4 = { version = "0.4.31", default-features = false, optional = true, package = "chrono" }
+nonmax_0_5 = { version = "0.5.5", default-features = false, package = "nonmax", optional = true }
+time_0_3 = { version = "0.3.30", default-features = false, optional = true, package = "time" }
+url_2 = { version = "2.4", default-features = false, optional = true, package = "url" }
+bitvec_1 = { version = "1.0.1", default-features = false, package = "bitvec", features = [
   "alloc",
 ], optional = true }
-web-time = { version = "1.1.0", optional = true }
-typesize-derive = { version = "=0.1.11", path = "typesize-derive" }
-jiff_0 = { version = "0.2.24", optional = true, default-features = false, package = "jiff" }
+web-time_1 = { version = "1.1.0", package = "web-time", optional = true }
 jiff_1 = { version = "1.0.0", optional = true, default-features = false, package = "jiff" }
-smol_str = { version = "0.3.0", optional = true, default-features = false }
+smol_str_0_3 = { version = "0.3.0", optional = true, package="smol_str", default-features = false }
 
 [features]
 default = ["std"]
@@ -49,27 +44,19 @@ details = ["typesize-derive/details"]
 saturating_impls = []
 
 # Update docs in lib.rs, and tests in .github/workflows/ci.yml!
-dashmap = ["dep:dashmap", "mini-moka?/sync", "hashbrown"]
-arrayvec = ["dep:arrayvec", "halfbrown?/arraybackend"]
-simd_json = ["dep:simd-json", "halfbrown"]
-halfbrown = ["dep:halfbrown", "hashbrown"]
-extract_map_01 = ["dep:extract_map"]
-parking_lot = ["dep:parking_lot_12"]
-parking_lot_13 = ["dep:parking_lot_13"]
-serde_json = ["dep:serde_json"]
-mini_moka = ["dep:mini-moka"]
-hashbrown = ["dep:hashbrown_14"]
-hashbrown_15 = ["dep:hashbrown_15"]
-secrecy = ["dep:secrecy"]
-chrono = ["dep:chrono"]
-nonmax = ["dep:nonmax"]
-time = ["dep:time"]
-url = ["dep:url"]
-bitvec = ["dep:bitvec"]
-web-time = ["dep:web-time"]
-jiff = ["dep:jiff_0"]
+arrayvec_0_7 = ["dep:arrayvec_0_7"]
+parking_lot_0_13 = ["dep:parking_lot_0_13"]
+serde_json_1 = ["dep:serde_json_1"]
+mini_moka_0_10 = ["dep:mini-moka_0_10"]
+hashbrown_0_15 = ["dep:hashbrown_0_15"]
+chrono_0_4 = ["dep:chrono_0_4"]
+nonmax_0_5 = ["dep:nonmax_0_5"]
+time_0_3 = ["dep:time_0_3"]
+url_2 = ["dep:url_2"]
+bitvec_1 = ["dep:bitvec_1"]
+web-time_1 = ["dep:web-time_1"]
 jiff_1 = ["dep:jiff_1"]
-smol_str = ["dep:smol_str"]
+smol_str_0_3 = ["dep:smol_str_0_3"]
 
 [package.metadata.docs.rs]
 all-features = true
