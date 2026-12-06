@@ -1,5 +1,13 @@
 # `typesize` ChangeLog
 
+## 0.2.0
+
+This is the first major update for `typesize`, incorporating what has been learnt from the pain-points of the previous API.
+
+- MSRV has been bumped to Rust 1.71 to match syn 3.x. This is only guaranteed without library features.
+- All library features have been renamed to include the major version of the dependency, eg: `arrayvec` -> `arrayvec_0_7`.
+- Old versions of libraries have been removed from the integration features, including libraries that have adopted `TypeSize` internally.
+
 ## 0.1.17
 
 ### New library integrations

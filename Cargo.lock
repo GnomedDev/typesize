@@ -817,7 +817,7 @@ checksum = "0d15f4f5898bcfc5d8a8e45ed30b2f108d710c1a2e5489dbf80e078f707181bc"
 
 [[package]]
 name = "typesize"
-version = "0.1.17"
+version = "0.2.0"
 dependencies = [
  "arrayvec",
  "bitvec",
@@ -837,7 +837,7 @@ dependencies = [
 
 [[package]]
 name = "typesize-derive"
-version = "0.1.11"
+version = "0.2.0"
 dependencies = [
  "proc-macro2",
  "quote",
